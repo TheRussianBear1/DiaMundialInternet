@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día Mundial de Internet y las Telecomunicaciones</title>
+  <style>
+    :root {
+      --cyan: #4df0ff;
+      --lime: #b5ff5a;
+      --rose: #ff5ea8;
+      --text: #f4fbff;
+      --muted: #a8c0d2;
+      --panel: rgba(8, 24, 40, 0.82);
+      --line: rgba(83, 231, 255, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(77, 240, 255, 0.22), transparent 28%),
+        radial-gradient(circle at 80% 12%, rgba(255, 94, 168, 0.18), transparent 25%),
+        radial-gradient(circle at 70% 85%, rgba(181, 255, 90, 0.14), transparent 30%),
+        linear-gradient(135deg, #03101e 0%, #071a2b 48%, #050713 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(rgba(77, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: gridFloat 18s linear infinite;
+    }
+
+    body::after {
+      background:
+        linear-gradient(90deg, transparent 0 48%, rgba(77, 240, 255, 0.18) 49%, transparent 50% 100%),
+        linear-gradient(0deg, transparent 0 48%, rgba(181, 255, 90, 0.10) 49%, transparent 50% 100%);
+      background-size: 220px 220px;
+      opacity: 0.25;
+      animation: circuitDrift 14s ease-in-out infinite alternate;
+    }
+
+    .binary {
+      position: fixed;
+      z-index: 0;
+      color: rgba(77, 240, 255, 0.22);
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      user-select: none;
+      animation: fall 12s linear infinite;
+    }
+
+    .b1 { left: 8%; animation-delay: -3s; }
+    .b2 { left: 72%; animation-delay: -7s; }
+    .b3 { left: 88%; animation-delay: -1s; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+    }
+
+    .invite {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 26px;
+      align-items: stretch;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(5, 17, 31, 0.86), rgba(10, 29, 48, 0.78));
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(77, 240, 255, 0.06);
+      backdrop-filter: blur(14px);
+      animation: reveal 900ms ease both;
+    }
+
+    .hero,
+    .visual-panel {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--panel);
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px, 5vw, 54px);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      right: -130px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(77, 240, 255, 0.45);
+      transform: rotate(35deg);
+      animation: pulseBox 5s ease-in-out infinite;
+    }
+
+    .signal {
+      width: fit-content;
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(181, 255, 90, 0.36);
+      color: var(--lime);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(181, 255, 90, 0.08);
+    }
+
+    .signal span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 16px var(--lime);
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    h1 {
+      width: min(780px, 100%);
+      margin: 24px 0 12px;
+      font-size: clamp(2.3rem, 5.8vw, 5.35rem);
+      line-height: 1;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+      animation: titleFloat 4.5s ease-in-out infinite, titleGlow 2.8s ease-in-out infinite;
+    }
+
+    h1 strong {
+      display: block;
+      color: var(--cyan);
+      text-shadow: 0 0 28px rgba(77, 240, 255, 0.45);
+    }
+
+    h1 .title-line {
+      display: block;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    .theme-icons,
+    .details {
+      display: grid;
+      gap: 12px;
+    }
+
+    .theme-icons {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 28px;
+    }
+
+    .details {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .theme-icon,
+    .detail {
+      border: 1px solid rgba(77, 240, 255, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .theme-icon {
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+      gap: 7px;
+      padding: 12px 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .theme-icon svg {
+      width: 34px;
+      height: 34px;
+      color: var(--cyan);
+      filter: drop-shadow(0 0 12px rgba(77, 240, 255, 0.42));
+    }
+
+    .detail {
+      min-height: 112px;
+      padding: 16px;
+    }
+
+    .detail b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .detail span {
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .confirm-link,
+    .alert-button,
+    .cta {
+      color: #07131f;
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      box-shadow: 0 0 28px rgba(181, 255, 90, 0.28);
+      font-weight: 800;
+      text-transform: uppercase;
+      animation: ctaGlow 2.4s ease-in-out infinite;
+    }
+
+    .confirm-link {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      margin-top: 22px;
+      padding: 0 22px;
+      border: 1px solid rgba(181, 255, 90, 0.52);
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .confirm-link:hover,
+    .confirm-link:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.12);
+      box-shadow: 0 0 42px rgba(181, 255, 90, 0.38);
+      outline: none;
+    }
+
+    .confirm-link svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .visual-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .visual-panel::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(77, 240, 255, 0.3);
+      animation: scanBorder 3.8s ease-in-out infinite;
+    }
+
+    .visual-title,
+    .tech-illustration,
+    .cta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .visual-title h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+    }
+
+    .visual-title p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .tech-illustration {
+      width: min(340px, 88vw);
+      aspect-ratio: 1;
+      margin: 22px auto;
+      border: 1px solid rgba(77, 240, 255, 0.22);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(77, 240, 255, 0.20), transparent 34%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      box-shadow: 0 0 0 7px rgba(77, 240, 255, 0.10), 0 0 34px rgba(77, 240, 255, 0.26);
+    }
+
+    .tech-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .orbit {
+      transform-origin: 50% 50%;
+      animation: orbitSpin 10s linear infinite;
+    }
+
+    .pulse-ring {
+      transform-origin: 50% 50%;
+      animation: signalPulse 2.6s ease-in-out infinite;
+    }
+
+    .satellite {
+      animation: floatSat 4s ease-in-out infinite;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-alert {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(2, 8, 16, 0.78);
+      backdrop-filter: blur(10px);
+    }
+
+    .welcome-alert.hide {
+      display: none;
+    }
+
+    .alert-box {
+      width: min(520px, 100%);
+      overflow: hidden;
+      border: 1px solid rgba(77, 240, 255, 0.42);
+      background: linear-gradient(145deg, rgba(6, 20, 34, 0.96), rgba(13, 35, 54, 0.94));
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.52), 0 0 34px rgba(77, 240, 255, 0.24);
+      animation: reveal 650ms ease both;
+    }
+
+    .internet-gif {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, rgba(77, 240, 255, 0.20), transparent 42%),
+        linear-gradient(135deg, rgba(181, 255, 90, 0.12), rgba(255, 94, 168, 0.10));
+      border-bottom: 1px solid rgba(77, 240, 255, 0.22);
+    }
+
+    .internet-gif svg {
+      width: min(260px, 74vw);
+      height: 180px;
+      filter: drop-shadow(0 0 18px rgba(77, 240, 255, 0.38));
+    }
+
+    .gif-orbit {
+      transform-origin: 50% 50%;
+      animation: orbitSpin 3.8s linear infinite;
+    }
+
+    .gif-dot {
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .alert-content {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .alert-content h2 {
+      margin: 0 0 12px;
+      color: var(--cyan);
+      font-size: clamp(1.45rem, 5vw, 2.1rem);
+    }
+
+    .alert-content p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .alert-button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 20px;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes gridFloat {
+      to { background-position: 44px 44px; }
+    }
+
+    @keyframes circuitDrift {
+      to { transform: translate3d(22px, -18px, 0); }
+    }
+
+    @keyframes pulseBox {
+      50% { transform: rotate(35deg) scale(1.08); opacity: 0.55; }
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.35; transform: scale(0.72); }
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 0 14px rgba(77, 240, 255, 0.24); }
+      50% { text-shadow: 0 0 30px rgba(77, 240, 255, 0.56), 0 0 18px rgba(181, 255, 90, 0.22); }
+    }
+
+    @keyframes dotPulse {
+      50% { opacity: 0.25; transform: scale(0.72); }
+    }
+
+    @keyframes scanBorder {
+      50% { border-color: rgba(181, 255, 90, 0.42); }
+    }
+
+    @keyframes ctaGlow {
+      50% { filter: brightness(1.12); box-shadow: 0 0 38px rgba(77, 240, 255, 0.42); }
+    }
+
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes signalPulse {
+      50% { opacity: 0.35; transform: scale(1.12); }
+    }
+
+    @keyframes floatSat {
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-120vh); }
+      to { transform: translateY(120vh); }
+    }
+
+    @media (max-width: 900px) {
+      .invite {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 9vw, 4.5rem);
+        line-height: 1.04;
+      }
+
+      .hero,
+      .visual-panel {
+        min-height: auto;
+      }
+
+      .details,
+      .theme-icons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 14px 10px;
+      }
+
+      .hero {
+        padding: 22px 16px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 13vw, 3.35rem);
+        line-height: 1.07;
+        margin-top: 18px;
+      }
+
+      .details,
+      .theme-icons {
+        grid-template-columns: 1fr;
+      }
+
+      .confirm-link {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="binary b1">010101 110010 001011 101110 011010</div>
+  <div class="binary b2">101001 010110 111000 001101 100101</div>
+  <div class="binary b3">001110 111010 010101 100011 011001</div>
+
+  <div class="welcome-alert" id="welcomeAlert" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+    <div class="alert-box">
+      <div class="internet-gif" aria-label="Animación alusiva al Día de Internet">
+        <svg viewBox="0 0 260 180" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="alertLine" x1="0" x2="1">
+              <stop offset="0" stop-color="#4df0ff"/>
+              <stop offset="1" stop-color="#b5ff5a"/>
+            </linearGradient>
+          </defs>
+          <g class="gif-orbit" fill="none" stroke="url(#alertLine)" stroke-width="2">
+            <ellipse cx="130" cy="90" rx="92" ry="32"/>
+            <ellipse cx="130" cy="90" rx="92" ry="32" transform="rotate(60 130 90)"/>
+            <ellipse cx="130" cy="90" rx="92" ry="32" transform="rotate(120 130 90)"/>
+          </g>
+          <circle cx="130" cy="90" r="42" fill="rgba(77,240,255,0.14)" stroke="#4df0ff" stroke-width="3"/>
+          <path d="M88 90h84M130 48c18 18 18 66 0 84M130 48c-18 18-18 66 0 84" fill="none" stroke="#b5ff5a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M99 62c17 8 45 8 62 0M99 118c17-8 45-8 62 0" fill="none" stroke="#4df0ff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle class="gif-dot" cx="55" cy="90" r="6" fill="#ff5ea8"/>
+          <circle class="gif-dot" cx="205" cy="90" r="6" fill="#b5ff5a" style="animation-delay: .35s"/>
+          <circle class="gif-dot" cx="130" cy="24" r="6" fill="#4df0ff" style="animation-delay: .7s"/>
+        </svg>
+      </div>
+      <div class="alert-content">
+        <h2 id="alertTitle">Invitación especial</h2>
+        <p>Has sido seleccionado para participar en las actividades del Día Mundial de Internet y las Telecomunicaciones, a celebrarse en el Aula de Informática Profesor Cristian Medina.</p>
+        <button class="alert-button" id="enterButton" type="button">Entrar al evento</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="invite" aria-label="Invitación al Día Mundial de las Telecomunicaciones">
+      <div class="hero">
+        <div class="signal"><span></span> Invitación especial</div>
+        <h1>
+          <span class="title-line">Día Mundial de Internet</span>
+          <strong>y las Telecomunicaciones</strong>
+        </h1>
+        <p class="subtitle">
+          Has sido seleccionado para participar en una jornada de actividades, conexión,
+          aprendizaje e innovación tecnológica.
+        </p>
+
+        <div class="theme-icons" aria-label="Temas centrales del evento">
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20v-8m0 0 5-5m-5 5L7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 7a10 10 0 0 1 14 0M2.5 4.5a13.5 13.5 0 0 1 19 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+            </svg>
+            Internet
+          </div>
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17h16M6 17V9l6-4 6 4v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 17v-5h4v5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M8 9h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Aula TIC
+          </div>
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 16.5h11.5a3.5 3.5 0 0 0 .4-7 5.5 5.5 0 0 0-10.5 1.3A2.9 2.9 0 0 0 5 16.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 20h8M10 18v2m4-2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Conectividad
+          </div>
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v18M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 8c-2.5 1.5-4 4-4 7m4-7c2.5 1.5 4 4 4 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M7 6a8 8 0 0 1 10 0M4 3.5a12 12 0 0 1 16 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Telecomunicaciones
+          </div>
+        </div>
+
+        <div class="details">
+          <div class="detail">
+            <b>Lugar</b>
+            <span>Aula de Informática<br>Profesor Cristian Medina</span>
+          </div>
+          <div class="detail">
+            <b>Celebración</b>
+            <span>Día Mundial de Internet y las Telecomunicaciones</span>
+          </div>
+          <div class="detail">
+            <b>Horario del evento</b>
+            <span>De 11:00 a. m. a 12:30 p. m.</span>
+          </div>
+        </div>
+
+        <a class="confirm-link" href="https://forms.gle/CLnZQvAFfPrCcdvi9" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5h7M5 19h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Confirmar asistencia
+        </a>
+      </div>
+
+      <aside class="visual-panel">
+        <div class="visual-title">
+          <h2>Tecnología que nos conecta</h2>
+          <p>Redes, señales, datos e innovación para celebrar el mundo digital.</p>
+        </div>
+
+        <div class="tech-illustration" aria-label="Imagen tecnológica de telecomunicaciones">
+          <svg viewBox="0 0 320 320" role="img" aria-labelledby="techTitle techDesc">
+            <title id="techTitle">Ilustración de telecomunicaciones</title>
+            <desc id="techDesc">Antena, nube digital, satélite y señales conectadas.</desc>
+            <defs>
+              <linearGradient id="wire" x1="0" x2="1">
+                <stop offset="0" stop-color="#4df0ff"/>
+                <stop offset="1" stop-color="#b5ff5a"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g class="orbit" opacity="0.65">
+              <circle cx="160" cy="160" r="112" fill="none" stroke="#4df0ff" stroke-width="1.4" stroke-dasharray="8 12"/>
+              <circle cx="160" cy="160" r="78" fill="none" stroke="#ff5ea8" stroke-width="1.2" stroke-dasharray="5 10"/>
+            </g>
+            <g filter="url(#glow)">
+              <path d="M78 234h164" stroke="url(#wire)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M160 232V122" stroke="#4df0ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M129 232l31-110 31 110" fill="none" stroke="#4df0ff" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="160" cy="116" r="8" fill="#b5ff5a"/>
+            </g>
+            <g class="pulse-ring" fill="none" stroke="#4df0ff" stroke-linecap="round">
+              <path d="M132 103a42 42 0 0 1 56 0" stroke-width="3"/>
+              <path d="M111 82a72 72 0 0 1 98 0" stroke-width="2"/>
+              <path d="M88 60a106 106 0 0 1 144 0" stroke-width="1.6"/>
+            </g>
+            <g class="satellite" filter="url(#glow)">
+              <rect x="214" y="73" width="36" height="20" rx="4" fill="#0d263c" stroke="#4df0ff" stroke-width="2"/>
+              <path d="M214 83h-27m63 0h27" stroke="#b5ff5a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M184 72h-22v22h22zm114 0h-22v22h22z" fill="rgba(77,240,255,0.18)" stroke="#4df0ff" stroke-width="1.5"/>
+            </g>
+            <g filter="url(#glow)">
+              <path d="M84 161h44a20 20 0 0 0 1-40 32 32 0 0 0-61 8 18 18 0 0 0 16 32Z" fill="rgba(77,240,255,0.12)" stroke="#4df0ff" stroke-width="2.5"/>
+              <path d="M98 183h40m-20-22v22" stroke="#b5ff5a" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g fill="#f4fbff">
+              <circle cx="92" cy="241" r="4"/>
+              <circle cx="228" cy="241" r="4"/>
+              <circle cx="160" cy="270" r="4"/>
+            </g>
+            <path d="M92 241h136M160 232v38" stroke="url(#wire)" stroke-width="2" stroke-dasharray="6 7"/>
+          </svg>
+        </div>
+
+        <div class="cta">Te esperamos en el Aula de Informática</div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const welcomeAlert = document.getElementById("welcomeAlert");
+    const enterButton = document.getElementById("enterButton");
+
+    function playTechSound() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+
+      const audio = new AudioContext();
+      const gain = audio.createGain();
+      gain.gain.setValueAtTime(0.0001, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.16, audio.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.65);
+      gain.connect(audio.destination);
+
+      [440, 660, 990].forEach((frequency, index) => {
+        const oscillator = audio.createOscillator();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, audio.currentTime + index * 0.08);
+        oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.8, audio.currentTime + 0.38 + index * 0.04);
+        oscillator.connect(gain);
+        oscillator.start(audio.currentTime + index * 0.08);
+        oscillator.stop(audio.currentTime + 0.58 + index * 0.08);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      try {
+        playTechSound();
+      } catch (error) {
+        console.info("El navegador esperará interacción del usuario para reproducir sonido.");
+      }
+    });
+
+    enterButton.addEventListener("click", () => {
+      playTechSound();
+      welcomeAlert.classList.add("hide");
+    });
+  </script>
+</body>
+</html>
